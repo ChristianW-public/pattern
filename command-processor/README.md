@@ -52,7 +52,7 @@ Die Implementierung folgt der im Buch beschriebenen Struktur mit:
          │ operiert auf
          ▼
     ┌────────────┐
-    │ TEDDY_Text │ (Receiver)
+    │ TEDDY      │ (Receiver)
     └────────────┘
 ```
 
@@ -109,12 +109,12 @@ Implementiert das Löschen von Text mit Undo-Funktionalität.
 ```cpp
 class DeleteCommand : public AbstractCommand {
 public:
-    DeleteCommand(TEDDY_Text* t, int start, int end);
+    DeleteCommand(TEDDY* t, int start, int end);
     void doit() override;   // Text löschen und speichern
     void undo() override;   // Gespeicherten Text wiederherstellen
     
 private:
-    TEDDY_Text* myText;     // Receiver
+    TEDDY* myText;     // Receiver
     int from, to;           // Position
     string delstr;          // Gelöschter Text für Undo
 };
@@ -127,13 +127,13 @@ Spezielle Befehle für Undo/Redo-Operationen.
 
 **POSA-Referenz**: Diese "Command auf Command"-Struktur wird im POSA-Buch als elegante Lösung für Undo/Redo vorgestellt (Seite 288-289). Statt spezieller Methoden werden Undo und Redo selbst als Befehle modelliert.
 
-#### 5. **TEDDY_Text** (Receiver)
+#### 5. **TEDDY** (Receiver)
 Der Receiver, der die eigentliche Geschäftslogik enthält.
 
 ```cpp
-class TEDDY_Text {
+class TEDDY {
 public:
-    TEDDY_Text(const string& initialText);
+    TEDDY(const string& initialText);
     void deleteText(int from, int to);
     void insertText(int pos, const string& text);
     string getText() const;
@@ -182,7 +182,7 @@ make clean
 
 ```cpp
 // Receiver erstellen
-TEDDY_Text* document = new TEDDY_Text("Hallo Welt!");
+TEDDY* document = new TEDDY("Hallo Welt!");
 
 // CommandProcessor erstellen
 CommandProcessor* processor = new CommandProcessor();
@@ -266,14 +266,14 @@ command-processor/
 │   ├── DeleteCommand.h
 │   ├── UndoCommand.h
 │   ├── RedoCommand.h
-│   └── TEDDY_Text.h
+│   └── TEDDY.h
 ├── src/                      # Implementierungsdateien
 │   ├── AbstractCommand.cpp
 │   ├── CommandProcessor.cpp
 │   ├── DeleteCommand.cpp
 │   ├── UndoCommand.cpp
 │   ├── RedoCommand.cpp
-│   ├── TEDDY_Text.cpp
+│   ├── TEDDY.cpp
 │   └── main.cpp
 ├── build/                    # Kompilierte Objekte (generiert)
 ├── Makefile                  # Build-Konfiguration
